@@ -14,6 +14,7 @@ https://conda.io/docs/user-guide/install/download.html
 
 Considerations for cluster environment
 - Conda on each computing node should be the same, a subtly different environment in each nodes bring users huge headache
+- User's conda environment is in `/home/user/kftse/.conda/envs`, this path, or other path that serves this purpose must be on NFS
 - Conda can installed as a module or triggered from `/etc/profile.d`, it isn't clear of the intention of conda's group how it should be triggered. Check this
 ```
 [kftse@head ~]$ conda activate vasp
