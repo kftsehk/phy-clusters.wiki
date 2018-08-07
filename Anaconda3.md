@@ -4,7 +4,7 @@ Anaconda is a package manager that allows user to install package in user's own 
 
 # For general users
 
-Here is a guide for you to create a env, from there, you can pip, install other packages as you like without asking for permission
+Here is a guide for you to create a env, from there, you can use `pip install` and `conda install` to install other packages as you wish without asking for permission
 
 https://conda.io/docs/user-guide/tasks/manage-environments.html
 
