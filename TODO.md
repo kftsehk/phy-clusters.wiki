@@ -1,4 +1,4 @@
-- [ ] Conda
+- [x] Conda
 - [ ] Module
 - [ ] Yum External ELRepo
 - [ ] Cluster building recommendation
