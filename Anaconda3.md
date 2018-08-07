@@ -8,7 +8,7 @@ Here is a guide for you to create a env, from there, you can use `pip install` a
 
 https://conda.io/docs/user-guide/tasks/manage-environments.html
 
-# Guides
+# Administrative Guides
 
 https://conda.io/docs/user-guide/install/download.html
 
