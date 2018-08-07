@@ -2,13 +2,13 @@
 
 Anaconda is a package manager that allows user to install package in user's own directory, without using root or affecting other users
 
-# For general users
+# Usage
 
 Here is a guide for you to create a env, from there, you can use `pip install` and `conda install` to install other packages as you wish without asking for permission
 
 https://conda.io/docs/user-guide/tasks/manage-environments.html
 
-# Administrative Guides
+# Administrative Guide
 
 https://conda.io/docs/user-guide/install/download.html
 
@@ -55,7 +55,7 @@ conflict anaconda2 python-2.7.14 python-3.6.3
 prepend-path PATH {/home/apps/anaconda3/bin};
 ```
 
-# Management
+## Management
 
 Update
 `conda update --all`
