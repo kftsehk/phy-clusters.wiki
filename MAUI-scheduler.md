@@ -36,7 +36,7 @@ Contact admin for help
 
 Reserve _cu07,cu08,cu11,cu12_ for _hbli group_ for _96 hr_ starting from _00:00:00 2 Jan 2018_
 ```
-setres -g hbli -s 00:00:00_01/02/2018 -d 96:00 cu(0[78]|1[12])
+[root@mu01 ~]$ setres -g hbli -s 00:00:00_01/02/2018 -d 96:00 cu(0[78]|1[12])
 ```
 A reservation will not remove job from an occupied node, therefore, it is wise to set reservation in advance (longer than 2d12h)
 
@@ -55,4 +55,5 @@ hbli.0              User -  2:11:36:05  4:11:36:05  2:00:00:00   44/1080 Sun Aug
 ```
 **Delete reservation**
 ```
-releaseres hbli.0
+[root@mu01 ~]$ releaseres hbli.0
+```
