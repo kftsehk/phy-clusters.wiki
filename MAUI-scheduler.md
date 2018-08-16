@@ -31,6 +31,29 @@ Contact admin for help
 
 ## Management
 ### Manage reservation
+**Check current jobs**
+```
+[root@mu01 ~]# showq
+ACTIVE JOBS--------------------
+JOBNAME            USERNAME      STATE  PROC   REMAINING            STARTTIME
+
+27453                 cksin    Running    48     7:19:53  Tue Aug 14 10:27:39
+# ...
+
+    15 Active Jobs    1048 of 1080 Processors Active (97.04%)
+                        44 of   44 Nodes Active      (100.00%)
+
+IDLE JOBS----------------------
+JOBNAME            USERNAME      STATE  PROC     WCLIMIT            QUEUETIME
+
+27521                wygong       Idle    72  2:00:00:00  Thu Aug 16 10:48:06
+# ...
+
+12 Idle Jobs
+
+BLOCKED JOBS----------------
+JOBNAME            USERNAME      STATE  PROC     WCLIMIT            QUEUETIME
+```
 
 **Create reservation**
 
