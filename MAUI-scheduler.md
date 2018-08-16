@@ -4,17 +4,19 @@ MAUI is a job scheduler, its main goal is to maintain a fair-share based schedul
 
 # Usage
 
-Check whether nodes are available for immediate use, if nodes are available, you can submit a job with
-- walltime smaller than the specified time (minus a few minutes for scheduling)
-- resources smaller or equal to specified
-
-The job will run in a few minutes
+**Check for idle nodes**
 ```
 [kftse@mu01 ~]$ showbf
 backfill window (user: 'kftse' group: 'jyzhu' partition: ALL) Thu Aug 16 12:32:59
 
 no procs available
 ```
+If nodes are available, you can submit a job with
+- walltime smaller than the specified time (minus a few minutes for scheduling)
+- resources smaller or equal to specified
+
+The job will run in a few minutes
+
 
 **Making a reservation**
 
