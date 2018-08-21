@@ -12,8 +12,12 @@ TORQUE provide environment for scheduled execution of job scripts
 
 ```
 [kftse@mu01 ~]$ yum search torque
+# Install this on management node
 torque-client.x86_64 : Client part of TORQUE
 torque-server.x86_64 : The main part of TORQUE
+
+# Install this on computing nodes
+torque-mom.x86_64 : Node execution daemon for TORQUE
 ```
 
 ## Configure
