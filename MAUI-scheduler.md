@@ -1,10 +1,10 @@
 # Introduction
 
-MAUI is a job scheduler, its main goal is to maintain a fair-share based schedule policy, and handle manual reservation on request and approval by professor.
+MAUI is a job scheduler, its main goal is to maintain a fair-share based schedule policy, and handle manual reservation on request and approval.
 
 # Usage
 
-**Check for idle nodes**
+### Check for idle nodes
 ```
 [kftse@mu01 ~]$ showbf
 backfill window (user: 'kftse' group: 'jyzhu' partition: ALL) Thu Aug 16 12:32:59
@@ -17,18 +17,15 @@ If nodes are available, you can submit a job with
 
 The job will run in a few minutes
 
-
-**Making a reservation**
+### Making a reservation
 
 You may want to make a reservation if there is
 - strong reason for high priority job, reserve in advance (2d11h+)
-- a bunch of small jobs each would take small amount of time, reserve a few nodes for 2d11h would complete the jobs
+- a bunch of small jobs each would take small amount of time, reserve a few nodes would save a lot of trouble
 
 Contact admin for help
 
 # Administrative Guide
-## Configurating MAUI
-
 ## Management
 ### Manage reservation
 **Check current jobs**
@@ -80,3 +77,13 @@ hbli.0              User -  2:11:36:05  4:11:36:05  2:00:00:00   44/1080 Sun Aug
 ```
 [root@mu01 ~]$ releaseres hbli.0
 ```
+
+## Installation
+
+Maui is required only on the management node running `pbs_server`
+
+https://www.adaptivecomputing.com/support/download-center/maui-cluster-scheduler/
+
+## Configuration
+
+All configurations can be done by editing `maui.cfg`, edits are effective after restarting maui service
