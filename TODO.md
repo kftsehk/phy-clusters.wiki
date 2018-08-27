@@ -1,7 +1,7 @@
 - [x] Conda
-- [ ] Module
+- [x] Module
 - [ ] Yum External ELRepo
 - [ ] Cluster building recommendation
-- [ ] Torque and maui for operator
-- [ ] How to submit bug request
-- [ ] Cluster guide
+- [x] Torque and maui for operator
+- [x] How to submit bug request
+- [x] Cluster guide
