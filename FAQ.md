@@ -30,10 +30,12 @@ ModuleCmd_Init.c(507):WARN:164: Cannot find a 'module load' command in any of th
 
 ### Solution
 
-Add a line to your .bashrc (or equivalent)
+Add a line to your .bashrc (or equivalent),
 
 ```
 module load null
 ```
+
+and run the `module initadd` command again
 
 [More information](https://github.com/kftsehk/phy-clusters/wiki/Environment-modules)
