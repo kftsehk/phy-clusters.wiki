@@ -12,7 +12,7 @@ Environment-modules make switching between different module easier, particularly
 
 `module rm <module_name>`: Unload a module
 
-`module initadd <module_name>`: Mark a module to load by default
+`module initadd <module_name>`: Mark a module to load by default. You should add a line `module initadd null` to your .bashrc (or equivalent rc file) before using `module initadd`.
 
 # Administrative Guide
 ## Initial setup
