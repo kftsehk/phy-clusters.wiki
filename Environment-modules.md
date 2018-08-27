@@ -4,7 +4,7 @@ A module is a software package that you can depend on when compiling/running you
 Environment-modules make switching between different module easier, particularly different versions of the same software that may result in conflict if loaded together.
 
 # Usage
-`module avail`: List all available module on this cluster
+`module avail`: List all available module names on this cluster
 
 `module list`: List all loaded module by you
 
