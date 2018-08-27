@@ -21,3 +21,19 @@ You may config it as default
 `module initadd intel_parallel_studio_xe_2015`
 
 [More information for the config](https://github.com/kftsehk/phy-clusters/wiki/Environment-modules)
+
+## Module initadd does not work
+```
+[kftse@mu01 ~]$ module initadd intel_parallel_studio_xe_2015
+ModuleCmd_Init.c(507):WARN:164: Cannot find a 'module load' command in any of the 'bash' startup files
+```
+
+### Solution
+
+Add a line to your .bashrc (or equivalent)
+
+```
+module load null
+```
+
+[More information](https://github.com/kftsehk/phy-clusters/wiki/Environment-modules)
