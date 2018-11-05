@@ -109,3 +109,8 @@ set queue extended queue_type = Execution
 ```
 
 Afterwards, `qmgr` to open the editor, paste the setting and modify from there.
+
+### Associating nodes with queue
+
+1. Edit the nodes file, usually `/var/spool/torque/server_priv/nodes`, add a tag after the nodes, e.g. `cu01 np=24 debug`
+2. Edit queue config to require the label `resources_default.neednodes=debug`
