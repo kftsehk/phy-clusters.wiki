@@ -16,7 +16,17 @@ Environment-modules make switching between different module easier, particularly
 
 # Administrative Guide
 ## Initial setup
-- Add a modulefiles location on NFS
+1. Install environment module using package manager
+2. Add a modulefiles location on NFS
+
+Modify `/usr/share/Modules/init/.modulespath` to add custom modulefile path on NFS, e.g.
+```
+/usr/share/Modules/modulefiles  # Module pkg modulefiles (if no versioning)
+/etc/modulefiles                                # General module files
+/opt/mellanox/bupc/2.18.0/modules
+/opt/modulefiles   # This is the module file path on cluster2
+```
+
 ## Adding packages
 - Install the package (as usual)
 - Create a modulefile (using a script called env2 or handcrafted edit PATH/LD_LIBRARY_PATH etc)
