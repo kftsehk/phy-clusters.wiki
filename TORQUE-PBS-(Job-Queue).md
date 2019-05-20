@@ -89,6 +89,7 @@ jygpu-0
 ```
 
 **(Optional) Start a FIFO scheduler**
+
 This simple scheduler can be used if NO advanced scheduling mechanism is required
 ```
 qmgr -c 'set server scheduling = T'
