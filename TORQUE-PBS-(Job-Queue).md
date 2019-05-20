@@ -72,7 +72,6 @@ echo '$pbsserver mu01' > /var/lib/torque/mom_priv/config
 systemctl restart pbs_mom
 systemctl enable pbs_mom
 ```
-
 **Checking everything worked**
 
 `pbsnodes` should show all nodes, and state should not be `down` or `offline`
@@ -87,6 +86,14 @@ jygpu-0
      status = rectime=1534817459,varattr=,jobs=,state=free,netload=? 0,gres=,loadave=0.00,ncpus=16,physmem=268206424kb,availmem=121516952kb,totmem=268206424kb,idletime=89139,nusers=0,nsessions=0,uname=Linux jygpu.phy.cuhk.edu.hk 3.10.0-514.26.2.el7.x86_64 #1 SMP Tue Jul 4 15:04:05 UTC 2017 x86_64,opsys=linux
      mom_service_port = 15002
      mom_manager_port = 15003
+```
+
+**(Optional) Start a FIFO scheduler**
+This simple scheduler can be used if NO advanced scheduling mechanism is required
+```
+qmgr -c 'set server scheduling = T'
+systemctl start pbs_sched
+systemctl enable pbs_sched
 ```
 
 [Full Documentation](http://docs.adaptivecomputing.com/torque/3-0-5/1.2configuring_torque_on_server.php)
