@@ -6,9 +6,10 @@ TORQUE provide environment for scheduled execution of job scripts
 
 ## Installation
 
-- TORQUE server has to be installed on management node along with [maui](https://github.com/kftsehk/phy-clusters/wiki/MAUI-scheduler)
-- TORQUE client has to be installed on every computing node, client should not be installed on non-computing nodes.
-- Both software can be `yum`-ed from epel repository, and is probably the only way since download has been discontinued (June 2018)
+- `torque-server` has to be installed on management node along with [maui](https://github.com/kftsehk/phy-clusters/wiki/MAUI-scheduler)
+- `torque-mom` has to be installed on every computing node, mom should not be installed on non-computing nodes.
+- `torque-client` is installed on every node which requires a job submit/monitoring CLI
+- Package can be `yum`-ed from epel repository, and is probably the only way since source download has been discontinued (June 2018)
 
 ```
 [kftse@mu01 ~]$ yum search torque
@@ -20,55 +21,56 @@ torque-server.x86_64 : The main part of TORQUE
 torque-mom.x86_64 : Node execution daemon for TORQUE
 ```
 
-## Configure
+### Config munge
+Munge is used for authentication of torque server, however the yum-ed package does not perform initialization, below is an example initialization.
+
+```
+dd if=/dev/urandom of=/etc/munge/munge.key bs=1 count=1024
+chmod 400 /etc/munge/munge.key
+chown munge:munge /etc/munge/munge.key
+chown munge:munge /var/run/munge -R
+systemctl restart munge
+systemctl enable munge
+```
+
 ### Connect clients to server
 
 **On server**
 
 1. Initialize the server
-
 ```
 pbs_server -t create
 ```
-
 2. Edit node list
-
 There is a directory with these file, possibly in `/var/lib/torque` or `/var/spool/torque`
-
 ```
 [kftse@jygpu ~]$ ls /var/lib/torque/
 aux         client_logs  mom_priv         sched_logs  server_logs  server_priv  undelivered
 checkpoint  mom_logs     pbs_environment  sched_priv  server_name  spool
 ```
-
 For each client node, add a line in `server_priv/nodes` as `<hostname> np=<number_of_cpu_core> num_node_boards=1`
 E.g.
 ```
 cu01 np=24 num_node_boards=1
 ```
-
 3. Restart the server
-
 ```
-service trqauthd restart
-service pbs_server restart
+systemctl restart trqauthd pbs_server
+systemctl enable trqauthd pbs_server
 ```
 
 **On client**
 
 This has to be done on every client, the software `pdsh` may help you quicker complete this task
-
 1. Edit server URL
-
-Edit `mom_priv`, add the line `$pbsserver <server_host_name>`
-E.g.
 ```
-$pbsserver mu01
+echo mu01 > /var/lib/torque/server_name
+echo '$pbsserver mu01' > /var/lib/torque/mom_priv/config
 ```
-
 2. Restart client
 ```
-service pbs_mom restart
+systemctl restart pbs_mom
+systemctl enable pbs_mom
 ```
 
 **Checking everything worked**
@@ -77,7 +79,7 @@ service pbs_mom restart
 
 ```
 [kftse@jygpu mom_priv]$ pbsnodes
-jygpu.phy.cuhk.edu.hk-0
+jygpu-0
      state = job-exclusive
      np = 16
      ntype = cluster
@@ -88,6 +90,8 @@ jygpu.phy.cuhk.edu.hk-0
 ```
 
 [Full Documentation](http://docs.adaptivecomputing.com/torque/3-0-5/1.2configuring_torque_on_server.php)
+
+## Configurations
 
 ### Setting up queues
 
