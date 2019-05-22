@@ -27,6 +27,22 @@ Modify `/usr/share/Modules/init/.modulespath` to add custom modulefile path on N
 /opt/modulefiles   # This is the module file path on cluster2
 ```
 
-## Adding packages
+## Adding packages from a sourced shell script
+Some software comes with a shell script that sets up the environment variables automatically, the tool [env2](https://software.intel.com/en-us/articles/using-environment-modules-with-the-intel-development-tools) can be used to convert the shell script into a modulefile
+
+For the script to work, these packages must be installed
+
+```
+yum install -y perl perl-Data-Dumper
+```
+
+Usage
+
+```
+echo '%#Modules' > [your-modulefile]
+env2 -from bash -to modulecmd [yourscript] [parameter-to-your-script] > [your-modulefile]
+```
+
+## Adding packages manually
 - Install the package (as usual)
 - Create a modulefile (using a script called env2 or handcrafted edit PATH/LD_LIBRARY_PATH etc)
