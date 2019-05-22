@@ -39,7 +39,7 @@ yum install -y perl perl-Data-Dumper
 Usage
 
 ```
-echo '%#Modules' > [your-modulefile]
+echo '#%Modules' > [your-modulefile]
 env2 -from bash -to modulecmd [yourscript] [parameter-to-your-script] > [your-modulefile]
 ```
 
