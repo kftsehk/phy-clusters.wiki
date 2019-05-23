@@ -33,6 +33,43 @@ systemctl restart munge
 systemctl enable munge
 ```
 
+### Config client for HPC
+**Remove memory size limit**
+
+In HPC environment, the small default limit in stack size or locked memory could result in segmentation fault or communication error in several scientific applications. To lift this limit:
+
+In `/etc/security/limits.conf`
+
+```
+* soft stack unlimited
+* hard stack unlimited
+* soft memlock unlimited
+* hard memlock unlimited
+root soft stack unlimited
+root hard stack unlimited
+root soft memlock unlimited
+root hard memlock unlimited
+```
+
+In `/etc/systemd/system/multi-user.target.wants/pbs_mom.service`
+
+```
+[Service]
+LimitSTACK=infinity
+LimitMEMLOCK=infinity
+```
+The change will take effect when `pbs_mom.service` is restarted
+
+**Config numa layout**
+
+To utilize multiple cpu sockets, the layout for compute node has to be set.
+
+In `/var/lib/torque/mom_priv/mom.layout` (for the case of 2 cpu socket)
+```
+nodes=0,1
+```
+The change will take effect when `pbs_mom.service` is restarted
+
 ### Connect clients to server
 
 **On server**
