@@ -12,13 +12,16 @@ For more details on starting mpds on a set of hosts, see
 the MPICH2 Installation Guide.
 ```
 
-### Solution
+### Solution 1
+`conda activate` to use default provided through anaconda
 
-Intel MPI is the only working and supported MPI implementation on cluster2. To use intel MPI
-`module load intel_parallel_studio_xe_2015`
-
-You may config it as default
-`module initadd intel_parallel_studio_xe_2015`
+### Solution 2
+Intel MPI is the only working and supported MPI implementation. To use intel MPI
+```
+module load intel_parallel_studio_xe_2015
+# or
+module load intel_parallel_studio_xe_2018
+```
 
 [More information for the config](https://github.com/kftsehk/phy-clusters/wiki/Environment-modules)
 
