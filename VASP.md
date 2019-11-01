@@ -19,14 +19,14 @@ naming of executable: `vasp-<ver>-<props>-<gpu>`
 ### Executable availability
 
 `gsn`: gamma, collinear, non-collinear magnetic moment
-
 `c`: constrained cell force on
+`v`: VTST
+`w`: Wannier90
 
-
-cluster | standard | gpu | vtst
- --- | --- | --- | --- 
-cluster1 ||| 
-cluster2 |||   
-cluster3 |||   
-jygpu | g,sc,nc | sc,nc | s
+cluster | standard | gpu
+ --- | --- | --- 
+cluster1 | gv,sc,sv,nc,nv | - 
+cluster2 | ? | ? 
+cluster3 | ? | ? 
+jygpu | gv,sc,sv,nc,nv | sc,sv,nc,nv
 
