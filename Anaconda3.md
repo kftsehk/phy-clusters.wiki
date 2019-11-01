@@ -3,14 +3,31 @@
 Anaconda is a package manager that allows user to install package in user's own directory, without using root or affecting other users
 
 # Usage
+### Initialize conda for your shell
+
+Run `conda init` and follow the instruction to automatically load anaconda3 in your `.bashrc` or `.cshrc` 
 
 ### Activate default software stack
-- Python 3.*
-- Git 2.*
-- Gcc/gxx/gfortran 7.*
-- Numpy 1.*
-- Scipy 1.*
-- mkl/impi_rt/tbb/openmp 2018.*
+```
+# General environment
+ca-certificates=*
+git=2.*
+
+# Python related
+python=3.*
+ipython=7.*
+jupyter-notebook=6.*
+numpy=1.*
+scipy=1.*
+
+# Python unrelated libraries
+gcc/gxx/gfortran=7.*
+mkl/impi_rt/tbb/openmp=2018.*
+openjdk=8.*
+gnuplot=*
+```
+
+Run `conda activate` at the top of your shell script to use these preloaded packages, the preloaded packages should be enough for most general purposes.
 
 ```
 [kftse@mu01 ~]$ python --version
@@ -25,9 +42,22 @@ Python 2.6.6
 
 ### Install your own package
 
-Here is a guide for you to create a env, from there, you can then use `pip install` and `conda install` to install other packages as you wish without having root permission
+You can start by either cloning the `base` env or starting from scratch
 
-https://conda.io/docs/user-guide/tasks/manage-environments.html
+```
+# To create an env named `my_new_env` by clone `base`
+conda create -n my_new_env --clone base
+
+# To create a new env named `my_new_env` from scratch
+conda create -n my_new_env python=3
+```
+After creation, you can activate your environment by
+```
+conda activate my_new_env
+```
+Then use `pip install` and `conda install` to install other packages as you wish without having root permission
+
+[More info](https://conda.io/docs/user-guide/tasks/manage-environments.html)
 
 # Administrative Guide
 
