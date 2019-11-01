@@ -5,11 +5,12 @@ Anaconda is a package manager that allows user to install package in user's own 
 # Usage
 
 ### Activate default software stack
-- Python 3.6.5
-- Git 2.17.1
-- Gcc/gxx/gfortran 7.2.0
-- Numpy 1.14.3
-- Scipy 1.1.0
+- Python 3.*
+- Git 2.*
+- Gcc/gxx/gfortran 7.*
+- Numpy 1.*
+- Scipy 1.*
+- mkl/impi_rt/tbb/openmp 2018.*
 
 ```
 [kftse@mu01 ~]$ python --version
